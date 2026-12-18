@@ -1,3 +1,4 @@
+
 import React, { useCallback, useEffect, useState } from "react";
 import {
   SafeAreaView, ScrollView, View, Text, Pressable, StyleSheet,
@@ -20,10 +21,18 @@ function getMatchNames(m) {
   const score = m.score || m.scores || {};
   const homeScore = score.home ?? score.home_score ?? m.home_score;
   const awayScore = score.away ?? score.away_score ?? m.away_score;
-  const scoreText = homeScore != null && awayScore != null ? `${homeScore} - ${awayScore}` : "—";
+  const scoreText = homeScore != null && awayScore != null
+    ? `${homeScore} - ${awayScore}`
+    : "—";
   const status = m.status || m.state || m.match_status || "Horaire à confirmer";
   const competition = m.competition?.name || m.league?.name || m.tournament?.name || "";
-  return { home: String(home), away: String(away), score: scoreText, status: String(status), competition };
+  return {
+    home: String(home),
+    away: String(away),
+    score: scoreText,
+    status: String(status),
+    competition
+  };
 }
 
 function MatchCard({ item }) {
